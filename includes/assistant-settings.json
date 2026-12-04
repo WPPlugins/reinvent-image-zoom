@@ -1,0 +1,74 @@
+{
+  "_about": "Settings the Reinvent WP Assistant may read and change: the page tools in public/rwpiz-admin.js and the WordPress abilities in includes/class-rwpiz-abilities.php (which also passes this list to the page). Anything not listed (the site report choice) is never changed by the assistant. \"about\" is what the setting does, \"default\" its value on a new install, \"option_info\" what each option means. Types: boolean, number (min, max, step), choice (options).",
+  "settings": [
+    {
+      "key": "images",
+      "label": "Zoom on images in posts and pages",
+      "where": "Where to zoom › Zoom on",
+      "type": "boolean",
+      "about": "Visitors can zoom into images in posts and pages.",
+      "default": "true"
+    },
+    {
+      "key": "galleries",
+      "label": "Zoom on gallery images",
+      "where": "Where to zoom › Zoom on",
+      "type": "boolean",
+      "about": "Visitors can zoom into images inside galleries.",
+      "default": "true"
+    },
+    {
+      "key": "woocommerce",
+      "label": "Zoom on WooCommerce product images",
+      "where": "Where to zoom › Zoom on (shown only when WooCommerce is active)",
+      "type": "boolean",
+      "about": "Replaces WooCommerce's own zoom on product photos with this zoom. Only does something when WooCommerce is active.",
+      "default": "true"
+    },
+    {
+      "key": "which",
+      "label": "Which images",
+      "where": "Where to zoom › Which images",
+      "type": "choice",
+      "options": ["all", "marked"],
+      "about": "Zoom every image, or only the images the admin marks with the CSS class reinvent-zoom (Advanced › Additional CSS class on the image block). An image with the class no-zoom never zooms, and images shown smaller than 120 pixels never zoom.",
+      "default": "all",
+      "option_info": {
+        "all": "Every image (recommended)",
+        "marked": "Only images with the CSS class reinvent-zoom"
+      }
+    },
+    {
+      "key": "style",
+      "label": "Zoom style",
+      "where": "How it zooms › Style",
+      "type": "choice",
+      "options": ["inside", "lens"],
+      "about": "How the zoom looks when the pointer is over an image.",
+      "default": "inside",
+      "option_info": {
+        "inside": "Inside the image: the image magnifies under the pointer",
+        "lens": "Round lens: a magnifying glass follows the pointer"
+      }
+    },
+    {
+      "key": "level",
+      "label": "Zoom level (times larger)",
+      "where": "How it zooms › Zoom level",
+      "type": "number",
+      "min": 1.5,
+      "max": 4,
+      "step": 0.5,
+      "about": "How much larger than the image on the page, from 1.5× to 4× in steps of 0.5. The zoom uses the full-size file from the Media Library, so detail stays sharp.",
+      "default": "2.5"
+    },
+    {
+      "key": "touch",
+      "label": "Zoom on phones and tablets",
+      "where": "How it zooms › Phones and tablets",
+      "type": "boolean",
+      "about": "On phones and tablets, visitors touch and hold an image, then drag to look around. A normal swipe still scrolls the page.",
+      "default": "true"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+/* Reinvent Image Zoom */
+.rwpiz-zoom {
+	position: fixed;
+	z-index: 99999;
+	pointer-events: none;
+	box-sizing: border-box;
+	overflow: hidden;
+	background-repeat: no-repeat;
+	opacity: 0;
+	transition: opacity 0.15s ease;
+}
+
+.rwpiz-zoom.is-on {
+	opacity: 1;
+}
+
+.rwpiz-zoom.is-lens {
+	border: 3px solid #fff;
+	border-radius: 50%;
+	background-color: #fff;
+	box-shadow: 0 8px 28px rgba(15, 23, 42, 0.28), 0 0 0 1px rgba(15, 23, 42, 0.12);
+}
+
+img.rwpiz-crosshair {
+	cursor: crosshair;
+}
+
+img.rwpiz-touch {
+	-webkit-touch-callout: none;
+	-webkit-user-select: none;
+	user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.rwpiz-zoom {
+		transition: none;
+	}
+}
